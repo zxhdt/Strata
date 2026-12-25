@@ -575,6 +575,15 @@ int main() {
         CHECK(!prompt_f16_resolve("", g, false, false));
         CHECK(prompt_f16_resolve("1", g, false, false));
     }
+    // gfx906 (MI50 / MI60 / Radeon VII): rocBLAS has no tuned BF16 GEMM there; the discrete cards default to the FP16 route
+    for (const char* g : {"gfx906", "gfx906:sramecc-:xnack-"}) {
+        CHECK(prompt_f16_resolve(nullptr, g, false, false));
+        CHECK(prompt_f16_resolve(nullptr, g, false, true));
+        CHECK(!prompt_f16_resolve(nullptr, g, true, false));
+        CHECK(!prompt_f16_resolve("0", g, false, false));       // the way back
+        CHECK(!prompt_f16_resolve("", g, false, false));
+        CHECK(prompt_f16_resolve("1", g, false, false));
+    }
     for (const char* g : {"gfx1103", "gfx1103:sramecc-:xnack-"}) {
         CHECK(prompt_f16_resolve(nullptr, g, true, false));
         CHECK(!prompt_f16_resolve(nullptr, g, true, true));     // Windows
